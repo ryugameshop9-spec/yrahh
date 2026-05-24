@@ -1,0 +1,185 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Spider Anime — premium dark theme
+ * Deep navy/black background, neon red + electric blue accents,
+ * glassmorphism cards, glowing buttons, faint spider web texture.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-spider-red: var(--spider-red);
+  --color-spider-blue: var(--spider-blue);
+  --color-neon-glow: var(--neon-glow);
+
+  --font-display: "Orbitron", "Bebas Neue", system-ui, sans-serif;
+  --font-sans: "Rajdhani", "Inter", system-ui, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2.4s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-web-drift: web-drift 24s linear infinite;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Core surface: deep midnight navy/black */
+  --background: oklch(0.14 0.04 270);
+  --foreground: oklch(0.98 0.01 240);
+
+  --card: oklch(0.19 0.05 270 / 0.55);
+  --card-foreground: oklch(0.98 0.01 240);
+
+  --popover: oklch(0.16 0.04 270);
+  --popover-foreground: oklch(0.98 0.01 240);
+
+  /* Spider red as primary */
+  --primary: oklch(0.62 0.25 25);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Electric neon blue */
+  --secondary: oklch(0.65 0.22 255);
+  --secondary-foreground: oklch(0.99 0 0);
+
+  --muted: oklch(0.22 0.04 270);
+  --muted-foreground: oklch(0.72 0.04 250);
+
+  --accent: oklch(0.65 0.22 255);
+  --accent-foreground: oklch(0.99 0 0);
+
+  --destructive: oklch(0.62 0.25 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.1);
+  --ring: oklch(0.62 0.25 25 / 0.6);
+
+  /* Spider tokens */
+  --spider-red: oklch(0.62 0.25 25);
+  --spider-blue: oklch(0.65 0.22 255);
+  --neon-glow: oklch(0.7 0.27 22);
+
+  /* Gradients */
+  --gradient-spider: linear-gradient(135deg, oklch(0.62 0.25 25) 0%, oklch(0.4 0.2 305) 50%, oklch(0.55 0.22 255) 100%);
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.62 0.25 25 / 0.35), transparent 60%),
+                   radial-gradient(ellipse at bottom right, oklch(0.55 0.22 255 / 0.3), transparent 60%),
+                   linear-gradient(180deg, oklch(0.12 0.04 270), oklch(0.08 0.03 265));
+  --gradient-card: linear-gradient(135deg, oklch(1 0 0 / 0.06), oklch(1 0 0 / 0.02));
+
+  /* Shadows */
+  --shadow-neon-red: 0 0 24px oklch(0.62 0.25 25 / 0.55), 0 0 60px oklch(0.62 0.25 25 / 0.25);
+  --shadow-neon-blue: 0 0 24px oklch(0.65 0.22 255 / 0.55), 0 0 60px oklch(0.65 0.22 255 / 0.25);
+  --shadow-glass: 0 8px 32px oklch(0 0 0 / 0.45), inset 0 1px 0 oklch(1 0 0 / 0.08);
+
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  /* App is always dark — keep parity */
+  --background: oklch(0.14 0.04 270);
+  --foreground: oklch(0.98 0.01 240);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 18px oklch(0.62 0.25 25 / 0.45), 0 0 40px oklch(0.62 0.25 25 / 0.2); }
+  50% { box-shadow: 0 0 28px oklch(0.65 0.22 255 / 0.6), 0 0 70px oklch(0.65 0.22 255 / 0.35); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes web-drift {
+  from { background-position: 0 0; }
+  to { background-position: 600px 600px; }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid oklch(1 0 0 / 0.1);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glow-red { box-shadow: var(--shadow-neon-red); }
+  .glow-blue { box-shadow: var(--shadow-neon-blue); }
+
+  .text-gradient-spider {
+    background: var(--gradient-spider);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gradient-spider { background: var(--gradient-spider); }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+
+  .web-pattern {
+    background-image:
+      radial-gradient(circle at 50% 50%, oklch(1 0 0 / 0.04) 1px, transparent 1.5px),
+      repeating-conic-gradient(from 0deg at 50% 50%, oklch(1 0 0 / 0.03) 0deg 1deg, transparent 1deg 30deg);
+    background-size: 40px 40px, 600px 600px;
+  }
+}
